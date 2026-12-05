@@ -23,14 +23,22 @@ app = FastAPI(
 )
 
 
+
 # Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL],
+    allow_origins=[
+        settings.FRONTEND_URL,
+        "https://hire-sense-ai-rho.vercel.app",
+    ],
+    allow_origin_regex=(
+        r"^https://hire-sense-[a-z0-9-]+-arunrajas-projects-ba828af4\.vercel\.app$"
+    ),
     allow_credentials=True,
     allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["Content-Type", "Authorization"],
 )
+
 
 
 # Register API routers
