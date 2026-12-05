@@ -1,0 +1,205 @@
+ .env.example                                       |     2 [32m+[m
+ .gitignore                                         |    33 [32m+[m
+ .oxlintrc.json                                     |     8 [32m+[m
+ README.md                                          |    16 [32m+[m
+ backend/.env.example                               |     4 [32m+[m
+ backend/app/__init__.py                            |     0
+ backend/app/__pycache__/__init__.cpython-311.pyc   |   Bin [31m0[m -> [32m147[m bytes
+ backend/app/__pycache__/config.cpython-311.pyc     |   Bin [31m0[m -> [32m1207[m bytes
+ backend/app/__pycache__/main.cpython-311.pyc       |   Bin [31m0[m -> [32m2639[m bytes
+ backend/app/config.py                              |    21 [32m+[m
+ backend/app/main.py                                |    62 [32m+[m
+ backend/app/routes/__init__.py                     |     0
+ .../routes/__pycache__/__init__.cpython-311.pyc    |   Bin [31m0[m -> [32m154[m bytes
+ .../routes/__pycache__/analysis.cpython-311.pyc    |   Bin [31m0[m -> [32m7944[m bytes
+ .../app/routes/__pycache__/chat.cpython-311.pyc    |   Bin [31m0[m -> [32m5662[m bytes
+ .../app/routes/__pycache__/health.cpython-311.pyc  |   Bin [31m0[m -> [32m612[m bytes
+ .../app/routes/__pycache__/resume.cpython-311.pyc  |   Bin [31m0[m -> [32m10353[m bytes
+ .../__pycache__/resume_builder.cpython-311.pyc     |   Bin [31m0[m -> [32m12473[m bytes
+ backend/app/routes/analysis.py                     |   240 [32m+[m
+ backend/app/routes/chat.py                         |   110 [32m+[m
+ backend/app/routes/health.py                       |    13 [32m+[m
+ backend/app/routes/resume.py                       |   354 [32m+[m
+ backend/app/routes/resume_builder.py               |   136 [32m+[m
+ backend/app/services/__init__.py                   |     0
+ .../services/__pycache__/__init__.cpython-311.pyc  |   Bin [31m0[m -> [32m156[m bytes
+ .../__pycache__/ats_engine.cpython-311.pyc         |   Bin [31m0[m -> [32m38372[m bytes
+ .../__pycache__/chat_store.cpython-311.pyc         |   Bin [31m0[m -> [32m11661[m bytes
+ .../__pycache__/evidence_engine.cpython-311.pyc    |   Bin [31m0[m -> [32m24217[m bytes
+ .../__pycache__/gemini_service.cpython-311.pyc     |   Bin [31m0[m -> [32m11806[m bytes
+ .../__pycache__/history_store.cpython-311.pyc      |   Bin [31m0[m -> [32m12330[m bytes
+ backend/app/services/ats_engine.py                 |   988 [32m+[m
+ backend/app/services/chat_store.py                 |   178 [32m+[m
+ backend/app/services/evidence_engine.py            |   763 [32m+[m
+ backend/app/services/gemini_service.py             |   218 [32m+[m
+ backend/app/services/history_store.py              |   193 [32m+[m
+ backend/requirements.txt                           |   Bin [31m0[m -> [32m1336[m bytes
+ .../test_analysis_pipeline.cpython-311.pyc         |   Bin [31m0[m -> [32m20470[m bytes
+ .../tests/__pycache__/test_chat.cpython-311.pyc    |   Bin [31m0[m -> [32m23649[m bytes
+ .../test_resume_builder.cpython-311.pyc            |   Bin [31m0[m -> [32m13379[m bytes
+ backend/tests/test_analysis_pipeline.py            |   333 [32m+[m
+ backend/tests/test_chat.py                         |   240 [32m+[m
+ backend/tests/test_resume_builder.py               |   118 [32m+[m
+ .../venv/Lib/site-packages/PIL/AvifImagePlugin.py  |   299 [32m+[m
+ backend/venv/Lib/site-packages/PIL/BdfFontFile.py  |   122 [32m+[m
+ .../venv/Lib/site-packages/PIL/BlpImagePlugin.py   |   503 [32m+[m
+ .../venv/Lib/site-packages/PIL/BmpImagePlugin.py   |   526 [32m+[m
+ .../Lib/site-packages/PIL/BufrStubImagePlugin.py   |    70 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ContainerIO.py  |   177 [32m+[m
+ .../venv/Lib/site-packages/PIL/CurImagePlugin.py   |   105 [32m+[m
+ .../venv/Lib/site-packages/PIL/DcxImagePlugin.py   |    88 [32m+[m
+ .../venv/Lib/site-packages/PIL/DdsImagePlugin.py   |   637 [32m+[m
+ .../venv/Lib/site-packages/PIL/EpsImagePlugin.py   |   494 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ExifTags.py     |   383 [32m+[m
+ .../venv/Lib/site-packages/PIL/FitsImagePlugin.py  |   171 [32m+[m
+ .../venv/Lib/site-packages/PIL/FliImagePlugin.py   |   188 [32m+[m
+ backend/venv/Lib/site-packages/PIL/FontFile.py     |   163 [32m+[m
+ .../venv/Lib/site-packages/PIL/FpxImagePlugin.py   |   264 [32m+[m
+ .../venv/Lib/site-packages/PIL/FtexImagePlugin.py  |   119 [32m+[m
+ .../venv/Lib/site-packages/PIL/GbrImagePlugin.py   |   101 [32m+[m
+ backend/venv/Lib/site-packages/PIL/GdImageFile.py  |   109 [32m+[m
+ .../venv/Lib/site-packages/PIL/GifImagePlugin.py   |  1152 [32m+[m
+ .../venv/Lib/site-packages/PIL/GimpGradientFile.py |   156 [32m+[m
+ .../venv/Lib/site-packages/PIL/GimpPaletteFile.py  |    77 [32m+[m
+ .../Lib/site-packages/PIL/GribStubImagePlugin.py   |    70 [32m+[m
+ .../Lib/site-packages/PIL/Hdf5StubImagePlugin.py   |    70 [32m+[m
+ .../venv/Lib/site-packages/PIL/IcnsImagePlugin.py  |   406 [32m+[m
+ .../venv/Lib/site-packages/PIL/IcoImagePlugin.py   |   418 [32m+[m
+ .../venv/Lib/site-packages/PIL/ImImagePlugin.py    |   401 [32m+[m
+ backend/venv/Lib/site-packages/PIL/Image.py        |  4390 [32m++[m
+ backend/venv/Lib/site-packages/PIL/ImageChops.py   |   278 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageCms.py     |  1069 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageColor.py   |   321 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageDraw.py    |  1003 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageDraw2.py   |   250 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageEnhance.py |   112 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageFile.py    |   944 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageFilter.py  |   596 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageFont.py    |  1335 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageGrab.py    |   229 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageMath.py    |   314 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageMode.py    |    85 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageMorph.py   |   317 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageOps.py     |   803 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImagePalette.py |   314 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImagePath.py    |    20 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageQt.py      |   229 [32m+[m
+ .../venv/Lib/site-packages/PIL/ImageSequence.py    |    89 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageShow.py    |   372 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageStat.py    |   169 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageText.py    |   512 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageTk.py      |   269 [32m+[m
+ .../venv/Lib/site-packages/PIL/ImageTransform.py   |   138 [32m+[m
+ backend/venv/Lib/site-packages/PIL/ImageWin.py     |   247 [32m+[m
+ .../venv/Lib/site-packages/PIL/ImtImagePlugin.py   |   103 [32m+[m
+ .../venv/Lib/site-packages/PIL/IptcImagePlugin.py  |   228 [32m+[m
+ .../Lib/site-packages/PIL/Jpeg2KImagePlugin.py     |   472 [32m+[m
+ .../venv/Lib/site-packages/PIL/JpegImagePlugin.py  |   913 [32m+[m
+ backend/venv/Lib/site-packages/PIL/JpegPresets.py  |   240 [32m+[m
+ .../Lib/site-packages/PIL/McIdasImagePlugin.py     |    80 [32m+[m
+ .../venv/Lib/site-packages/PIL/MicImagePlugin.py   |   105 [32m+[m
+ .../venv/Lib/site-packages/PIL/MpegImagePlugin.py  |    89 [32m+[m
+ .../venv/Lib/site-packages/PIL/MpoImagePlugin.py   |   211 [32m+[m
+ .../venv/Lib/site-packages/PIL/MspImagePlugin.py   |   206 [32m+[m
+ backend/venv/Lib/site-packages/PIL/PSDraw.py       |   249 [32m+[m
+ backend/venv/Lib/site-packages/PIL/PaletteFile.py  |    58 [32m+[m
+ .../venv/Lib/site-packages/PIL/PalmImagePlugin.py  |   220 [32m+[m
+ .../venv/Lib/site-packages/PIL/PcdImagePlugin.py   |    68 [32m+[m
+ backend/venv/Lib/site-packages/PIL/PcfFontFile.py  |   258 [32m+[m
+ .../venv/Lib/site-packages/PIL/PcxImagePlugin.py   |   237 [32m+[m
+ .../venv/Lib/site-packages/PIL/PdfImagePlugin.py   |   313 [32m+[m
+ backend/venv/Lib/site-packages/PIL/PdfParser.py    |  1129 [32m+[m
+ .../venv/Lib/site-packages/PIL/PixarImagePlugin.py |    74 [32m+[m
+ .../venv/Lib/site-packages/PIL/PngImagePlugin.py   |  1616 [32m+[m
+ .../venv/Lib/site-packages/PIL/PpmImagePlugin.py   |   380 [32m+[m
+ .../venv/Lib/site-packages/PIL/PsdImagePlugin.py   |   340 [32m+[m
+ .../venv/Lib/site-packages/PIL/QoiImagePlugin.py   |   248 [32m+[m
+ .../venv/Lib/site-packages/PIL/SgiImagePlugin.py   |   236 [32m+[m
+ .../Lib/site-packages/PIL/SpiderImagePlugin.py     |   329 [32m+[m
+ .../venv/Lib/site-packages/PIL/SunImagePlugin.py   |   147 [32m+[m
+ backend/venv/Lib/site-packages/PIL/TarIO.py        |    68 [32m+[m
+ .../venv/Lib/site-packages/PIL/TgaImagePlugin.py   |   295 [32m+[m
+ .../venv/Lib/site-packages/PIL/TiffImagePlugin.py  |  2410 [32m+[m
+ backend/venv/Lib/site-packages/PIL/TiffTags.py     |   571 [32m+[m
+ backend/venv/Lib/site-packages/PIL/WalImageFile.py |   134 [32m+[m
+ .../venv/Lib/site-packages/PIL/WebPImagePlugin.py  |   352 [32m+[m
+ .../venv/Lib/site-packages/PIL/WmfImagePlugin.py   |   189 [32m+[m
+ .../Lib/site-packages/PIL/XVThumbImagePlugin.py    |    83 [32m+[m
+ .../venv/Lib/site-packages/PIL/XbmImagePlugin.py   |   128 [32m+[m
+ .../venv/Lib/site-packages/PIL/XpmImagePlugin.py   |   175 [32m+[m
+ backend/venv/Lib/site-packages/PIL/__init__.py     |    87 [32m+[m
+ backend/venv/Lib/site-packages/PIL/__main__.py     |     7 [32m+[m
+ .../__pycache__/AvifImagePlugin.cpython-311.pyc    |   Bin [31m0[m -> [32m13424[m bytes
+ .../PIL/__pycache__/BdfFontFile.cpython-311.pyc    |   Bin [31m0[m -> [32m4946[m bytes
+ .../PIL/__pycache__/BlpImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m25768[m bytes
+ .../PIL/__pycache__/BmpImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m20707[m bytes
+ .../BufrStubImagePlugin.cpython-311.pyc            |   Bin [31m0[m -> [32m2761[m bytes
+ .../PIL/__pycache__/ContainerIO.cpython-311.pyc    |   Bin [31m0[m -> [32m7620[m bytes
+ .../PIL/__pycache__/CurImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m4398[m bytes
+ .../PIL/__pycache__/DcxImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m3414[m bytes
+ .../PIL/__pycache__/DdsImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m24572[m bytes
+ .../PIL/__pycache__/EpsImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m18332[m bytes
+ .../PIL/__pycache__/ExifTags.cpython-311.pyc       |   Bin [31m0[m -> [32m11998[m bytes
+ .../__pycache__/FitsImagePlugin.cpython-311.pyc    |   Bin [31m0[m -> [32m7778[m bytes
+ .../PIL/__pycache__/FliImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m8064[m bytes
+ .../PIL/__pycache__/FontFile.cpython-311.pyc       |   Bin [31m0[m -> [32m6430[m bytes
+ .../PIL/__pycache__/FpxImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m8784[m bytes
+ .../__pycache__/FtexImagePlugin.cpython-311.pyc    |   Bin [31m0[m -> [32m5745[m bytes
+ .../PIL/__pycache__/GbrImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m4109[m bytes
+ .../PIL/__pycache__/GdImageFile.cpython-311.pyc    |   Bin [31m0[m -> [32m3945[m bytes
+ .../PIL/__pycache__/GifImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m46775[m bytes
+ .../__pycache__/GimpGradientFile.cpython-311.pyc   |   Bin [31m0[m -> [32m6730[m bytes
+ .../__pycache__/GimpPaletteFile.cpython-311.pyc    |   Bin [31m0[m -> [32m3287[m bytes
+ .../GribStubImagePlugin.cpython-311.pyc            |   Bin [31m0[m -> [32m2864[m bytes
+ .../Hdf5StubImagePlugin.cpython-311.pyc            |   Bin [31m0[m -> [32m2767[m bytes
+ .../__pycache__/IcnsImagePlugin.cpython-311.pyc    |   Bin [31m0[m -> [32m18577[m bytes
+ .../PIL/__pycache__/IcoImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m17606[m bytes
+ .../PIL/__pycache__/ImImagePlugin.cpython-311.pyc  |   Bin [31m0[m -> [32m14356[m bytes
+ .../PIL/__pycache__/Image.cpython-311.pyc          |   Bin [31m0[m -> [32m191106[m bytes
+ .../PIL/__pycache__/ImageChops.cpython-311.pyc     |   Bin [31m0[m -> [32m10921[m bytes
+ .../PIL/__pycache__/ImageCms.cpython-311.pyc       |   Bin [31m0[m -> [32m43591[m bytes
+ .../PIL/__pycache__/ImageColor.cpython-311.pyc     |   Bin [31m0[m -> [32m14080[m bytes
+ .../PIL/__pycache__/ImageDraw.cpython-311.pyc      |   Bin [31m0[m -> [32m41302[m bytes
+ .../PIL/__pycache__/ImageDraw2.cpython-311.pyc     |   Bin [31m0[m -> [32m10415[m bytes
+ .../PIL/__pycache__/ImageEnhance.cpython-311.pyc   |   Bin [31m0[m -> [32m5815[m bytes
+ .../PIL/__pycache__/ImageFile.cpython-311.pyc      |   Bin [31m0[m -> [32m39217[m bytes
+ .../PIL/__pycache__/ImageFilter.cpython-311.pyc    |   Bin [31m0[m -> [32m26569[m bytes
+ .../PIL/__pycache__/ImageFont.cpython-311.pyc      |   Bin [31m0[m -> [32m71199[m bytes
+ .../PIL/__pycache__/ImageGrab.cpython-311.pyc      |   Bin [31m0[m -> [32m8855[m bytes
+ .../PIL/__pycache__/ImageMath.cpython-311.pyc      |   Bin [31m0[m -> [32m15797[m bytes
+ .../PIL/__pycache__/ImageMode.cpython-311.pyc      |   Bin [31m0[m -> [32m2780[m bytes
+ .../PIL/__pycache__/ImageMorph.cpython-311.pyc     |   Bin [31m0[m -> [32m14304[m bytes
+ .../PIL/__pycache__/ImageOps.cpython-311.pyc       |   Bin [31m0[m -> [32m35240[m bytes
+ .../PIL/__pycache__/ImagePalette.cpython-311.pyc   |   Bin [31m0[m -> [32m15645[m bytes
+ .../PIL/__pycache__/ImagePath.cpython-311.pyc      |   Bin [31m0[m -> [32m333[m bytes
+ .../PIL/__pycache__/ImageQt.cpython-311.pyc        |   Bin [31m0[m -> [32m10138[m bytes
+ .../PIL/__pycache__/ImageSequence.cpython-311.pyc  |   Bin [31m0[m -> [32m4156[m bytes
+ .../PIL/__pycache__/ImageShow.cpython-311.pyc      |   Bin [31m0[m -> [32m16497[m bytes
+ .../PIL/__pycache__/ImageStat.cpython-311.pyc      |   Bin [31m0[m -> [32m8804[m bytes
+ .../PIL/__pycache__/ImageText.cpython-311.pyc      |   Bin [31m0[m -> [32m21209[m bytes
+ .../PIL/__pycache__/ImageTk.cpython-311.pyc        |   Bin [31m0[m -> [32m10070[m bytes
+ .../PIL/__pycache__/ImageTransform.cpython-311.pyc |   Bin [31m0[m -> [32m5699[m bytes
+ .../PIL/__pycache__/ImageWin.cpython-311.pyc       |   Bin [31m0[m -> [32m12966[m bytes
+ .../PIL/__pycache__/ImtImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m2814[m bytes
+ .../__pycache__/IptcImagePlugin.cpython-311.pyc    |   Bin [31m0[m -> [32m9249[m bytes
+ .../__pycache__/Jpeg2KImagePlugin.cpython-311.pyc  |   Bin [31m0[m -> [32m20668[m bytes
+ .../__pycache__/JpegImagePlugin.cpython-311.pyc    |   Bin [31m0[m -> [32m37956[m bytes
+ .../PIL/__pycache__/JpegPresets.cpython-311.pyc    |   Bin [31m0[m -> [32m8393[m bytes
+ .../__pycache__/McIdasImagePlugin.cpython-311.pyc  |   Bin [31m0[m -> [32m2502[m bytes
+ .../PIL/__pycache__/MicImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m4442[m bytes
+ .../__pycache__/MpegImagePlugin.cpython-311.pyc    |   Bin [31m0[m -> [32m3961[m bytes
+ .../PIL/__pycache__/MpoImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m9856[m bytes
+ .../PIL/__pycache__/MspImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m6662[m bytes
+ .../PIL/__pycache__/PSDraw.cpython-311.pyc         |   Bin [31m0[m -> [32m8859[m bytes
+ .../PIL/__pycache__/PaletteFile.cpython-311.pyc    |   Bin [31m0[m -> [32m2583[m bytes
+ .../__pycache__/PalmImagePlugin.cpython-311.pyc    |   Bin [31m0[m -> [32m9848[m bytes
+ .../PIL/__pycache__/PcdImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m2588[m bytes
+ .../PIL/__pycache__/PcfFontFile.cpython-311.pyc    |   Bin [31m0[m -> [32m12443[m bytes
+ .../PIL/__pycache__/PcxImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m8506[m bytes
+ .../PIL/__pycache__/PdfImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m10012[m bytes
+ .../PIL/__pycache__/PdfParser.cpython-311.pyc      |   Bin [31m0[m -> [32m60040[m bytes
+ .../__pycache__/PixarImagePlugin.cpython-311.pyc   |   Bin [31m0[m -> [32m2180[m bytes
+ .../PIL/__pycache__/PngImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m68856[m bytes
+ .../PIL/__pycache__/PpmImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m15628[m bytes
+ .../PIL/__pycache__/PsdImagePlugin.cpython-311.pyc |   Bin [31m0[m -> [32m12801[m bytes
+ .../PIL/__pycache__/QoiImagePlugin.cpython-311.pyc |   Bin [31m0

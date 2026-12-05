@@ -1,0 +1,255 @@
+.career-assistant-root {
+  --career-purple: #655df2;
+  --career-ink: #20243a;
+  --career-muted: #858ba0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.career-chat-launcher {
+  position: fixed;
+  z-index: 1000;
+  right: 25px;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #7169ff, #4e71df);
+  box-shadow: 0 12px 32px rgba(79, 91, 210, 0.35);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.career-chat-launcher:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(79, 91, 210, 0.42);
+}
+
+.career-chat-launcher.is-open {
+  width: 48px;
+  height: 48px;
+  background: #323851;
+}
+
+.career-chat-launcher-ping {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #3fd3a3;
+}
+
+.career-chat-panel {
+  position: fixed;
+  z-index: 999;
+  right: 25px;
+  bottom: 96px;
+  display: flex;
+  flex-direction: column;
+  width: min(390px, calc(100vw - 32px));
+  height: min(640px, calc(100dvh - 125px));
+  min-height: 390px;
+  overflow: hidden;
+  border: 1px solid rgba(222, 225, 239, 0.95);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 75px rgba(32, 38, 74, 0.24);
+  animation: career-chat-enter 190ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes career-chat-enter {
+  from { opacity: 0; transform: translateY(12px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.career-chat-panel.closing {
+  animation: career-chat-exit 140ms ease-in both;
+}
+.career-chat-panel.minimized { animation: career-chat-minimize 160ms ease-in both; pointer-events: none; }
+@keyframes career-chat-minimize { to { opacity: 0; visibility: hidden; transform: translateY(10px) scale(.96); } }
+
+@keyframes career-chat-exit {
+  to { opacity: 0; transform: translateY(9px) scale(.98); }
+}
+
+.career-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 16px 13px;
+  color: #fff;
+  background: linear-gradient(115deg, #292e53, #4a4d88 68%, #625bd0);
+}
+
+.career-chat-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+  color: #fff;
+  background: rgba(255,255,255,.13);
+}
+
+.career-chat-title { display: grid; gap: 2px; flex: 1; }
+.career-chat-title strong { font-size: 13px; letter-spacing: .1px; }
+.career-chat-title span { color: rgba(255,255,255,.75); font-size: 11px; }
+
+.career-chat-header-actions { display: flex; gap: 5px; }
+.career-chat-header-actions button {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 0;
+  border-radius: 8px;
+  color: rgba(255,255,255,.88);
+  background: rgba(255,255,255,.1);
+  cursor: pointer;
+}
+.career-chat-header-actions button:hover { background: rgba(255,255,255,.2); }
+.career-chat-header-actions button:disabled { opacity: .45; cursor: wait; }
+
+.career-chat-subhead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 17px;
+  border-bottom: 1px solid #f0f1f6;
+  color: #838a9d;
+  font-size: 10px;
+}
+.career-chat-online-dot { width: 7px; height: 7px; border-radius: 50%; background: #31bd91; }
+
+.career-chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 13px;
+  overflow-y: auto;
+  padding: 17px 13px 12px;
+  background: linear-gradient(#fbfbfe, #fff 80%);
+  scroll-behavior: smooth;
+}
+
+.career-chat-loading { margin: auto; color: #8a91a4; font-size: 12px; }
+.career-chat-welcome { display: grid; justify-items: start; gap: 8px; margin: auto 7px; color: var(--career-ink); }
+.career-chat-welcome-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; color: var(--career-purple); background: #f0efff; }
+.career-chat-welcome strong { font-size: 14px; }
+.career-chat-welcome p { max-width: 290px; margin: 0; color: #7e8598; font-size: 12px; line-height: 1.65; }
+
+.career-message-row { display: flex; align-items: flex-end; gap: 7px; max-width: 94%; }
+.career-message-row.user { align-self: flex-end; justify-content: flex-end; }
+.career-message-row.assistant { align-self: flex-start; }
+.career-message-avatar { display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 auto; border-radius: 8px; color: #625be1; background: #eeedff; }
+.career-message { display: grid; gap: 5px; max-width: 100%; }
+.career-message.user { justify-items: end; }
+.career-message-content { white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 14px 14px 14px 4px; padding: 10px 12px; color: #3c4356; background: #f0f1f7; font-size: 12px; line-height: 1.6; }
+.career-message.user .career-message-content { border-radius: 14px 14px 4px 14px; color: #fff; background: linear-gradient(135deg, #6860ec, #586fdf); }
+.career-message.assistant .career-message-content { min-width: 0; white-space: normal; }
+.career-message-content > :first-child { margin-top: 0; }
+.career-message-content > :last-child { margin-bottom: 0; }
+.career-message-content h1,
+.career-message-content h2,
+.career-message-content h3 { margin: 1em 0 .45em; color: #282d43; font-weight: 700; line-height: 1.3; }
+.career-message-content h1 { font-size: 1.25em; }
+.career-message-content h2 { font-size: 1.15em; }
+.career-message-content h3 { font-size: 1.05em; }
+.career-message-content p { margin: .55em 0; }
+.career-message-content ul,
+.career-message-content ol { margin: .5em 0; padding-left: 1.5em; }
+.career-message-content li { margin: .22em 0; padding-left: .1em; }
+.career-message-content li > ul,
+.career-message-content li > ol { margin: .2em 0; }
+.career-message-content blockquote { margin: .65em 0; border-left: 3px solid #aaa5f3; padding-left: .75em; color: #697087; }
+.career-message-content a { color: #514bd1; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.career-message-content :not(pre) > code { border: 1px solid #e1e2eb; border-radius: 4px; padding: .08em .32em; color: #514bd1; background: #f8f8fc; font-size: .92em; overflow-wrap: anywhere; }
+.career-message-content pre { max-width: 100%; overflow-x: auto; margin: .65em 0; border: 1px solid #e2e4ee; border-radius: 8px; padding: 10px; color: #e8eaf4; background: #262a3b; font-size: 11px; line-height: 1.5; white-space: pre; }
+.career-message-content pre code { color: inherit; font: inherit; }
+.career-message-content table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: .65em 0; font-size: 11px; }
+.career-message-content th,
+.career-message-content td { min-width: 62px; border: 1px solid #dfe2ed; padding: 5px 7px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.career-message-content th { color: #373c55; background: #f2f2fa; font-weight: 700; }
+.career-message-content tr:nth-child(even) td { background: #fafaff; }
+.career-resume-preview { width: calc(100% - 38px); align-self: flex-start; margin: 2px 0 5px 31px; border: 1px solid #e3e2f5; border-radius: 12px; padding: 11px; background: #fff; box-shadow: 0 4px 14px rgba(40,45,67,.05); }
+.career-resume-preview-title { display: flex; align-items: center; gap: 7px; color: #514bd1; font-size: 12px; }
+.career-template-selector { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 9px; }
+.career-template-selector > button { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; border: 1px solid #e2e4ed; border-radius: 8px; padding: 6px; color: #50576a; background: #fff; text-align: left; cursor: pointer; }
+.career-template-selector > button.selected { border-color: #655df2; box-shadow: 0 0 0 2px rgba(101,93,242,.13); }
+.career-template-selector > button strong { font-size: 9px; line-height: 1.25; }
+.career-template-selector > button small { color: #858ba0; font-size: 8px; line-height: 1.3; }
+.career-template-mini { width: 100%; height: 43px; display: flex; flex-direction: column; gap: 3px; border: 1px solid #e6e7ec; border-radius: 3px; padding: 5px; background: #fff; }
+.career-template-mini i { width: 48%; height: 3px; background: #222; }
+.career-template-mini b { width: 70%; height: 2px; background: #aeb2bb; box-shadow: 0 5px #c6c9d0, 0 10px #c6c9d0; }
+.career-template-mini em { align-self: flex-end; width: 24%; height: 2px; margin-top: auto; background: #c6c9d0; }
+.career-template-mini.modern-professional i,
+.career-template-mini.modern-professional b { background: #183153; }
+.career-template-mini.executive-minimal i { height: 4px; background: #282828; }
+.career-template-mini.executive-minimal b { background: #777; }
+.career-resume-preview.template-modern-professional .career-resume-preview-title,
+.career-resume-preview.template-modern-professional .career-resume-field > span { color: #183153; }
+.career-resume-preview.template-executive-minimal .career-resume-preview-title { color: #282828; font-family: Georgia, serif; }
+.career-resume-preview.template-executive-minimal .career-resume-field > span { color: #343434; }
+.career-resume-missing { margin: 8px 0; border-radius: 7px; padding: 7px; color: #85551e; background: #fff7e8; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.career-resume-field { display: grid; gap: 4px; margin-top: 8px; color: #535a6d; font-size: 10px; font-weight: 650; }
+.career-resume-field textarea { width: 100%; min-height: 32px; box-sizing: border-box; resize: vertical; border: 1px solid #e0e2ed; border-radius: 7px; padding: 7px; color: #30364b; background: #fcfcff; font: inherit; font-weight: 400; line-height: 1.5; }
+.career-resume-field p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 400; line-height: 1.5; }
+.career-resume-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.career-resume-actions button,
+.career-resume-start button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid #deddf5; border-radius: 8px; padding: 6px 8px; color: #514bd1; background: #fafaff; font: inherit; font-size: 10px; font-weight: 650; cursor: pointer; }
+.career-resume-actions button:hover,
+.career-resume-start button:hover { background: #f0efff; }
+.career-resume-actions button:disabled { opacity: .55; cursor: wait; }
+.career-resume-start { display: flex; align-items: center; gap: 7px; padding: 0 12px 8px; }
+.career-resume-start select { min-width: 0; flex: 1; border: 1px solid #e0e2ed; border-radius: 8px; padding: 7px; color: #50576a; background: #fff; font: inherit; font-size: 10px; }
+.career-resume-mode { display: flex; align-items: center; justify-content: space-between; padding: 0 14px 7px; color: #625dc3; font-size: 10px; }
+.career-resume-mode button { border: 0; color: #625dc3; background: transparent; font: inherit; cursor: pointer; text-decoration: underline; }
+.career-message time { padding: 0 3px; color: #a0a5b4; font-size: 9px; }
+.career-message.user time { text-align: right; }
+
+.career-typing { display: flex; align-items: center; gap: 4px; min-width: 48px; border-radius: 14px 14px 14px 4px; padding: 12px; background: #f0f1f7; }
+.career-typing i { width: 5px; height: 5px; border-radius: 50%; background: #8b8fa2; animation: career-typing 1s infinite ease-in-out; }
+.career-typing i:nth-child(2) { animation-delay: .15s; }
+.career-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes career-typing { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+.career-suggestions { display: flex; gap: 6px; overflow-x: auto; padding: 2px 12px 10px; scrollbar-width: thin; }
+.career-suggestions button { flex: 0 0 auto; border: 1px solid #e4e3fa; border-radius: 20px; padding: 7px 9px; color: #625dc3; background: #fafaff; font-size: 10px; cursor: pointer; }
+.career-suggestions button:hover { background: #f0efff; }
+
+.career-chat-error { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 12px 8px; border-radius: 8px; padding: 8px 10px; color: #9e5427; background: #fff5e9; font-size: 10px; line-height: 1.5; }
+.career-chat-error button { flex: 0 0 auto; border: 1px solid currentColor; border-radius: 6px; padding: 4px 8px; color: inherit; background: transparent; font: inherit; font-weight: 700; cursor: pointer; }
+.career-chat-error button:disabled { opacity: 0.6; cursor: wait; }
+.career-chat-composer { display: flex; align-items: center; gap: 8px; margin: 0 11px; border: 1px solid #e3e5ef; border-radius: 13px; padding: 6px 7px 6px 12px; background: #fff; box-shadow: 0 3px 12px rgba(32,38,74,.04); }
+.career-chat-composer:focus-within { border-color: #aaa5f3; box-shadow: 0 0 0 3px rgba(101,93,242,.09); }
+.career-chat-composer input { min-width: 0; flex: 1; border: 0; outline: 0; color: #3d4457; background: transparent; font: inherit; font-size: 12px; }
+.career-chat-composer input::placeholder { color: #a1a6b4; }
+.career-chat-composer button { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border: 0; border-radius: 10px; color: #fff; background: #655df2; cursor: pointer; }
+.career-chat-composer button:disabled { color: #a5a8b6; background: #ececf2; cursor: not-allowed; }
+.career-chat-footnote { padding: 7px 12px 10px; color: #a2a7b4; text-align: center; font-size: 9px; }
+
+@media (max-width: 520px) {
+  .career-chat-launcher { right: 16px; bottom: 16px; width: 56px; height: 56px; }
+  .career-chat-launcher.is-open { width: 46px; height: 46px; }
+  .career-chat-panel { inset: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); width: auto; height: auto; min-height: 0; max-height: none; border-radius: 17px; }
+  .career-template-selector { gap: 4px; }
+  .career-template-selector > button { padding: 5px 4px; }
+  .career-chat-messages { min-height: 0; overscroll-behavior: contain; }
+  .career-chat-composer { margin-bottom: max(0px, env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-chat-panel,
+  .career-chat-panel.closing { animation: none; }
+  .career-chat-panel.minimized { animation: none; visibility: hidden; }
+  .career-chat-launcher { transition: none; }
+  .career-typing i { animation: none; }
+}
